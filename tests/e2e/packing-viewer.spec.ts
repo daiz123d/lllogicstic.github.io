@@ -1,13 +1,13 @@
 import { expect, test } from '@playwright/test';
 
 async function optimize(page: import('@playwright/test').Page) {
-  await page.goto('/');
+  await page.goto('/tools/3d-packing/');
   await page.getByRole('button', { name: 'Tối ưu xếp hàng' }).click();
   await expect(page.getByLabel('Hybrid Isometric Cutaway')).toBeVisible();
 }
 
 async function configureLargeScene(page: import('@playwright/test').Page) {
-  await page.goto('/');
+  await page.goto('/tools/3d-packing/');
   await page.getByRole('tabpanel', { name: 'Hàng hóa' }).getByRole('spinbutton', { name: 'Số lượng' }).fill('150');
   await page.getByRole('tab', { name: 'Container' }).click();
   await page.getByRole('radio', { name: 'Dùng container tự nhập' }).click();
@@ -21,7 +21,7 @@ async function configureLargeScene(page: import('@playwright/test').Page) {
 }
 
 async function configurePlaybackScene(page: import('@playwright/test').Page, quantity = 12) {
-  await page.goto('/');
+  await page.goto('/tools/3d-packing/');
   await page.getByRole('tabpanel', { name: 'Hàng hóa' }).getByRole('spinbutton', { name: 'Số lượng' }).fill(String(quantity));
   await page.getByRole('button', { name: 'Tối ưu xếp hàng' }).click();
   await expect(page.getByLabel('Hybrid Isometric Cutaway')).toBeVisible();
@@ -302,11 +302,9 @@ test('progressively falls back at 641px and restores multi-canvas when the stage
   expect((pipBox!.x - mainBox!.x) / layoutBox!.width).toBeGreaterThanOrEqual(.7);
 });
 
-test('hydrates the app from the GitHub Pages mount path', async ({ page }) => {
-  const response = await page.goto('/lllogicstic.github.io/');
-  if (process.env.EXPECT_PAGES_BASE_PATH === '1') {
-    expect(await response?.text()).toContain('/lllogicstic.github.io/_next/');
-  }
+test('hydrates the packing route with assets from the custom domain root', async ({ page }) => {
+  const response = await page.goto('/tools/3d-packing/');
+  expect(await response?.text()).toContain('"/_next/static/');
   await page.getByRole('button', { name: 'Tối ưu xếp hàng' }).click();
   await expect(page.getByLabel('Hybrid Isometric Cutaway')).toBeVisible();
 });

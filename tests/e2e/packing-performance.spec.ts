@@ -27,7 +27,7 @@ test('stops GPU draws while idle and resumes for camera changes and playback', a
     return scope.packingDrawCalls - before;
   });
 
-  await page.goto('/');
+  await page.goto('/tools/3d-packing/');
   await page.getByRole('button', { name: 'Tối ưu xếp hàng' }).click();
   await expect(page.locator('.viewport-main canvas')).toBeVisible();
   await page.mouse.move(0, 0);

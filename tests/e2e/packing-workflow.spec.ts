@@ -8,7 +8,7 @@ test('imports, computes in a real worker, adjusts, exports and restores the same
   const workers: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('worker', (worker) => workers.push(worker.url()));
-  await page.goto('/');
+  await page.goto('/tools/3d-packing/');
 
   await page.getByRole('button', { name: 'Nhập file', exact: true }).click();
   await expect(page.getByRole('radio', { name: 'Thay danh sách hiện tại' })).toBeChecked();
@@ -64,7 +64,7 @@ test('imports, computes in a real worker, adjusts, exports and restores the same
 
 test('cancels expensive computation and can immediately optimize a smaller order', async ({ page }) => {
   test.setTimeout(45_000);
-  await page.goto('/');
+  await page.goto('/tools/3d-packing/');
   await page.getByRole('spinbutton', { name: 'Số lượng', exact: true }).fill('4000');
   await page.getByRole('button', { name: 'Tối ưu xếp hàng' }).click();
   await expect(page.getByRole('button', { name: 'Hủy tối ưu' })).toBeVisible();
@@ -77,7 +77,7 @@ test('cancels expensive computation and can immediately optimize a smaller order
 
 test('keeps mobile view and playback controls inside the simulation stage', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/');
+  await page.goto('/tools/3d-packing/');
   await page.getByRole('button', { name: 'Tối ưu xếp hàng' }).click();
   await expect(page.getByText('Bước 4/4')).toBeVisible();
   const stage = (await page.locator('.simulation-stage').boundingBox())!;

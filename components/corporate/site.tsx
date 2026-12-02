@@ -1,0 +1,179 @@
+import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Box, ClipboardList, Globe2, Route, Truck } from 'lucide-react';
+
+import { corporate, corporatePath, languageTag, locales, packingPath } from '@/content/corporate';
+import type { CorporatePage, Locale } from '@/content/corporate';
+
+const serviceIcons = [Truck, Box, ClipboardList];
+const languageNames = { en: 'EN', vi: 'VI', zh: '中文' };
+
+export function corporateMetadata(locale: Locale, page: CorporatePage): Metadata {
+  const copy = corporate[locale];
+  return {
+    title: `${page === 'home' ? copy.heroLabel : copy.routeTitle} | KLD`,
+    description: page === 'home' ? copy.intro : copy.routeSummary,
+    icons: '/icon.svg',
+    robots: { index: false, follow: false },
+  };
+}
+
+export function CorporateDocument({ locale, children }: { locale: Locale; children: ReactNode }) {
+  return <html lang={languageTag[locale]}><body>{children}</body></html>;
+}
+
+export function CorporateShell({ locale, page, children }: { locale: Locale; page: CorporatePage; children: ReactNode }) {
+  const copy = corporate[locale];
+  const home = corporatePath(locale);
+  return <div className="corporate-site">
+    <a className="skip-link" href="#main-content">{copy.skip}</a>
+    <header className="corporate-header">
+      <div className="site-width header-content">
+        <a href={home} className="wordmark" aria-label={copy.name}>
+          <strong>KLD</strong><span>LOGISTICS</span>
+        </a>
+        <nav className="primary-nav" aria-label={copy.navigation}>
+          <a href={`${home}#services`}>{copy.services}</a>
+          <a href={`${home}#network`}>{copy.network}</a>
+          <a href={`${home}#about`}>{copy.about}</a>
+          <a href={packingPath}>{copy.packing}<ArrowUpRight size={13} aria-hidden="true" /></a>
+        </nav>
+        <nav className="locale-switch" aria-label={copy.language}>
+          <Globe2 size={16} aria-hidden="true" />
+          {locales.map((item) => <a key={item} href={corporatePath(item, page)} lang={languageTag[item]} hrefLang={languageTag[item]} aria-current={item === locale ? 'page' : undefined}>{languageNames[item]}</a>)}
+        </nav>
+        <a className="header-contact" href={`${home}#contact`}>{copy.contact}<ArrowUpRight size={15} aria-hidden="true" /></a>
+      </div>
+    </header>
+    {children}
+    <footer className="corporate-footer">
+      <div className="site-width footer-content">
+        <a href={home} className="wordmark" aria-label={copy.name}><strong>KLD</strong><span>LOGISTICS</span></a>
+        <span>{copy.preview}</span>
+        <a href={packingPath}>{copy.packing}<ArrowUpRight size={15} aria-hidden="true" /></a>
+      </div>
+    </footer>
+  </div>;
+}
+
+function CorridorDiagram({ locale }: { locale: Locale }) {
+  const copy = corporate[locale];
+  return <ol className="corridor-diagram" aria-label={copy.routeTitle}>
+    <li>{copy.origin}</li>
+    <li>{copy.border}</li>
+    <li>{copy.destination}</li>
+  </ol>;
+}
+
+export function CorporateHome({ locale }: { locale: Locale }) {
+  const copy = corporate[locale];
+  const corridor = corporatePath(locale, 'corridor');
+  return <CorporateShell locale={locale} page="home">
+    <main id="main-content">
+      <section className="corporate-hero">
+        <div className="site-width hero-grid">
+          <div className="hero-copy">
+            <p className="section-kicker-corporate">{copy.heroLabel}</p>
+            <h1>{copy.headline}</h1>
+            <p className="hero-intro">{copy.intro}</p>
+            <div className="button-row">
+              <a className="site-button button-primary" href="#contact">{copy.discuss}<ArrowUpRight size={18} aria-hidden="true" /></a>
+              <a className="site-button button-outline" href={corridor}>{copy.explore}<ArrowRight size={18} aria-hidden="true" /></a>
+            </div>
+          </div>
+          <figure className="hero-photo">
+            {/* The original photograph is credited in the preview and stored locally. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/road-freight.webp" alt={copy.photoAlt} width={1440} height={1080} fetchPriority="high" />
+            <figcaption>{copy.photo}</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section className="site-width section-space" id="services">
+        <div className="section-heading">
+          <p className="section-kicker-corporate">{copy.services}</p>
+          <h2>{copy.serviceTitle}</h2>
+          <p>{copy.serviceIntro}</p>
+        </div>
+        <div className="service-grid">
+          {copy.serviceCards.map((service, index) => {
+            const Icon = serviceIcons[index];
+            return <article key={service.title} className="service-card">
+              <Icon size={27} strokeWidth={1.65} aria-hidden="true" />
+              <h3>{service.title}</h3><p>{service.text}</p>
+            </article>;
+          })}
+        </div>
+        <p className="fine-print">{copy.serviceNote}</p>
+      </section>
+
+      <section className="network-section" id="network">
+        <div className="site-width section-space network-grid">
+          <div className="section-heading">
+            <p className="section-kicker-corporate">{copy.network}</p>
+            <h2>{copy.routeTitle}</h2>
+            <p>{copy.routeSummary}</p>
+            <a className="text-action" href={corridor}>{copy.routeAction}<ArrowUpRight size={17} aria-hidden="true" /></a>
+          </div>
+          <div className="network-panel">
+            <p className="network-panel-label"><Route size={20} aria-hidden="true" />{copy.routeLabel}</p>
+            <CorridorDiagram locale={locale} />
+          </div>
+        </div>
+      </section>
+
+      <section className="site-width section-space about-grid" id="about">
+        <div className="section-heading">
+          <p className="section-kicker-corporate">{copy.about}</p>
+          <h2>{copy.aboutTitle}</h2><p>{copy.aboutIntro}</p>
+          <ol className="process-list">{copy.steps.map((step) => <li key={step}>{step}</li>)}</ol>
+        </div>
+        <article className="tool-card">
+          <Box size={28} strokeWidth={1.5} aria-hidden="true" />
+          <h2>{copy.packing}</h2><p>{copy.packingIntro}</p>
+          <a className="text-action" href={packingPath}>{copy.packingAction}<ArrowUpRight size={17} aria-hidden="true" /></a>
+        </article>
+      </section>
+
+      <section className="contact-section" id="contact">
+        <div className="site-width section-space contact-content section-heading">
+          <div><p className="section-kicker-corporate">{copy.contact}</p><h2>{copy.contactTitle}</h2></div>
+          <div><p>{copy.contactIntro}</p><p className="contact-pending">{copy.contactPending}</p></div>
+        </div>
+      </section>
+    </main>
+  </CorporateShell>;
+}
+
+export function CorporateCorridor({ locale }: { locale: Locale }) {
+  const copy = corporate[locale];
+  const home = corporatePath(locale);
+  return <CorporateShell locale={locale} page="corridor">
+    <main id="main-content">
+      <section className="corridor-hero">
+        <div className="site-width section-space">
+          <nav className="breadcrumbs" aria-label={copy.breadcrumb}>
+            <a href={home}>{copy.back}</a><span aria-hidden="true">/</span><a href={`${home}#network`}>{copy.network}</a>
+          </nav>
+          <p className="section-kicker-corporate">{copy.routeLabel}</p>
+          <h1>{copy.routeTitle}</h1>
+          <p className="hero-intro">{copy.routeSummary}</p>
+          <a className="site-button button-primary" href={`${home}#contact`}>{copy.discuss}<ArrowDownRight size={18} aria-hidden="true" /></a>
+        </div>
+      </section>
+      <section className="site-width section-space route-detail-grid">
+        <div className="section-heading">
+          <h2>{copy.routeChecklist}</h2>
+          <ul className="route-checklist">{copy.checklist.map((item) => <li key={item}>{item}</li>)}</ul>
+          <a className="text-action" href={packingPath}>{copy.packingAction}<ArrowUpRight size={17} aria-hidden="true" /></a>
+        </div>
+        <div className="network-panel route-detail-panel">
+          <p className="network-panel-label"><Route size={20} aria-hidden="true" />{copy.network}</p>
+          <CorridorDiagram locale={locale} />
+          <p>{copy.routeNote}</p>
+        </div>
+      </section>
+    </main>
+  </CorporateShell>;
+}
