@@ -37,9 +37,9 @@ bằng tiếng Anh, tiếng Việt và tiếng Trung giản thể. Nội dung n�
 KLD xác nhận trước khi phát hành. Đường dẫn công cụ giữ cùng tên miền và khóa
 lưu trên trình duyệt để tiếp tục mở được các phiên xếp hàng cũ.
 
-Ảnh xe minh họa dùng trong bản xem trước là
-[White Truck on Coastal Road with Ocean View](https://www.pexels.com/photo/white-truck-on-coastal-road-with-ocean-view-34646235/)
-của Hitesh Sarain, theo [giấy phép Pexels](https://www.pexels.com/license/).
+Ảnh xe minh họa trong `public/images/kld-road-corridor*.webp` được tạo bằng ImageGen
+và lưu thành hai kích thước cho desktop và mobile. Chủ đề là xe chở container
+không mang thương hiệu chạy qua thung lũng núi đá vôi lúc bình minh.
 
 ```bash
 npm run test

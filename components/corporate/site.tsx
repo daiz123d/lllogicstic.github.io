@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Box, ClipboardList, Globe2, Route, Truck } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, Box, Check, ClipboardList, Globe2, MapPin, Route, Truck } from 'lucide-react';
 
 import { corporate, corporatePath, languageTag, locales, packingPath } from '@/content/corporate';
 import type { CorporatePage, Locale } from '@/content/corporate';
@@ -59,9 +59,9 @@ export function CorporateShell({ locale, page, children }: { locale: Locale; pag
 function CorridorDiagram({ locale }: { locale: Locale }) {
   const copy = corporate[locale];
   return <ol className="corridor-diagram" aria-label={copy.routeTitle}>
-    <li>{copy.origin}</li>
-    <li>{copy.border}</li>
-    <li>{copy.destination}</li>
+    <li><span className="corridor-point"><MapPin size={19} aria-hidden="true" /></span>{copy.origin}</li>
+    <li><span className="corridor-point"><Truck size={19} aria-hidden="true" /></span>{copy.border}</li>
+    <li><span className="corridor-point"><MapPin size={19} aria-hidden="true" /></span>{copy.destination}</li>
   </ol>;
 }
 
@@ -77,17 +77,19 @@ export function CorporateHome({ locale }: { locale: Locale }) {
             <h1>{copy.headline}</h1>
             <p className="hero-intro">{copy.intro}</p>
             <div className="button-row">
-              <a className="site-button button-primary" href="#contact">{copy.discuss}<ArrowUpRight size={18} aria-hidden="true" /></a>
-              <a className="site-button button-outline" href={corridor}>{copy.explore}<ArrowRight size={18} aria-hidden="true" /></a>
+              <a className="site-button button-primary" href={corridor}>{copy.explore}<ArrowUpRight size={18} aria-hidden="true" /></a>
+              <a className="site-button button-outline" href="#contact">{copy.discuss}<ArrowDownRight size={18} aria-hidden="true" /></a>
             </div>
           </div>
-          <figure className="hero-photo">
-            {/* The original photograph is credited in the preview and stored locally. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/road-freight.webp" alt={copy.photoAlt} width={1440} height={1080} fetchPriority="high" />
-            <figcaption>{copy.photo}</figcaption>
-          </figure>
         </div>
+        <figure className="hero-photo">
+          <picture>
+            <source media="(max-width: 700px)" srcSet="/images/kld-road-corridor-small.webp" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/kld-road-corridor.webp" alt={copy.photoAlt} width={1752} height={897} fetchPriority="high" />
+          </picture>
+          <figcaption>{copy.photo}</figcaption>
+        </figure>
       </section>
 
       <section className="site-width section-space" id="services">
@@ -100,7 +102,7 @@ export function CorporateHome({ locale }: { locale: Locale }) {
           {copy.serviceCards.map((service, index) => {
             const Icon = serviceIcons[index];
             return <article key={service.title} className="service-card">
-              <Icon size={27} strokeWidth={1.65} aria-hidden="true" />
+              <span className="service-icon"><Icon size={27} strokeWidth={1.65} aria-hidden="true" /></span>
               <h3>{service.title}</h3><p>{service.text}</p>
             </article>;
           })}
@@ -130,7 +132,7 @@ export function CorporateHome({ locale }: { locale: Locale }) {
           <ol className="process-list">{copy.steps.map((step) => <li key={step}>{step}</li>)}</ol>
         </div>
         <article className="tool-card">
-          <Box size={28} strokeWidth={1.5} aria-hidden="true" />
+          <span className="service-icon"><Box size={28} strokeWidth={1.5} aria-hidden="true" /></span>
           <h2>{copy.packing}</h2><p>{copy.packingIntro}</p>
           <a className="text-action" href={packingPath}>{copy.packingAction}<ArrowUpRight size={17} aria-hidden="true" /></a>
         </article>
@@ -139,7 +141,10 @@ export function CorporateHome({ locale }: { locale: Locale }) {
       <section className="contact-section" id="contact">
         <div className="site-width section-space contact-content section-heading">
           <div><p className="section-kicker-corporate">{copy.contact}</p><h2>{copy.contactTitle}</h2></div>
-          <div><p>{copy.contactIntro}</p><p className="contact-pending">{copy.contactPending}</p></div>
+          <div>
+            <ul className="shipment-list">{copy.contactItems.map((item) => <li key={item}><Check size={17} aria-hidden="true" />{item}</li>)}</ul>
+            <p className="contact-pending">{copy.contactPending}</p>
+          </div>
         </div>
       </section>
     </main>
@@ -159,13 +164,13 @@ export function CorporateCorridor({ locale }: { locale: Locale }) {
           <p className="section-kicker-corporate">{copy.routeLabel}</p>
           <h1>{copy.routeTitle}</h1>
           <p className="hero-intro">{copy.routeSummary}</p>
-          <a className="site-button button-primary" href={`${home}#contact`}>{copy.discuss}<ArrowDownRight size={18} aria-hidden="true" /></a>
+          <a className="site-button button-primary" href="#shipment-checklist">{copy.discuss}<ArrowDownRight size={18} aria-hidden="true" /></a>
         </div>
       </section>
-      <section className="site-width section-space route-detail-grid">
+      <section className="site-width section-space route-detail-grid" id="shipment-checklist">
         <div className="section-heading">
           <h2>{copy.routeChecklist}</h2>
-          <ul className="route-checklist">{copy.checklist.map((item) => <li key={item}>{item}</li>)}</ul>
+          <ul className="route-checklist">{copy.checklist.map((item) => <li key={item}><Check size={18} aria-hidden="true" />{item}</li>)}</ul>
           <a className="text-action" href={packingPath}>{copy.packingAction}<ArrowUpRight size={17} aria-hidden="true" /></a>
         </div>
         <div className="network-panel route-detail-panel">
