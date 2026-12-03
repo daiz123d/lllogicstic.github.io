@@ -37,6 +37,9 @@ Thông tin doanh nghiệp và kênh Sales nằm trong `content/company.ts`.
 Hồ sơ năng lực hiển thị toàn bộ ảnh từ PowerPoint KLD Việt Nam ngày 19/09/2026.
 Logo dùng ở đầu và chân trang. Trang chủ có các ảnh tiêu biểu. Chú thích nằm
 trong `content/operations-gallery.ts`.
+Nội dung hồ sơ được trình bày thành các mục có thể đọc trực tiếp. Các bản
+tiếng Anh, Việt và Trung nằm trong `content/profile-en.ts`,
+`content/profile-vi.ts` và `content/profile-zh.ts`.
 Đường dẫn công cụ giữ cùng tên miền và khóa lưu trên trình duyệt để tiếp tục
 mở được các phiên xếp hàng cũ.
 

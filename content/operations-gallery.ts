@@ -15,10 +15,6 @@ const operationImages = {
 
 export type Operation = keyof typeof operationImages;
 export const operationPhoto = operationImages;
-export const profileOperations: Operation[] = [
-  'cover', 'gateway', 'fleet', 'border', 'lifting', 'tractor',
-  'oversized', 'heavy', 'warehouse', 'monitoring', 'security', 'dispatch',
-];
 export const homeOperations: Operation[] = ['border', 'oversized', 'warehouse'];
 
 export const operationsGallery = {
