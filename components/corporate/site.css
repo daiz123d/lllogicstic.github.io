@@ -27,6 +27,7 @@ body { margin: 0; }
 .header-content { display: flex; align-items: center; gap: 30px; min-height: 74px; }
 .wordmark { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; white-space: nowrap; }
 .wordmark img { display: block; width: 82px; height: auto; }
+.header-content .wordmark img { width: clamp(96px, 14vw, 124px); }
 .primary-nav, .locale-switch { display: flex; align-items: center; }
 .primary-nav { flex: 1; justify-content: center; gap: clamp(14px, 2.2vw, 30px); }
 .primary-nav a, .locale-switch a, .header-contact { display: inline-flex; align-items: center; gap: 4px; min-height: 42px; text-decoration: none; white-space: nowrap; font-size: .84rem; font-weight: 650; }
