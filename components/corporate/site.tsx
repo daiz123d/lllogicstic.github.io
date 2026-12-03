@@ -5,8 +5,10 @@ import { ArrowDownRight, ArrowUpRight, Box, Check, ClipboardList, Forklift, Glob
 import { corporate, corporatePath, languageTag, locales, packingPath } from '@/content/corporate';
 import type { CorporatePage, Locale } from '@/content/corporate';
 import { company, salesLinks } from '@/content/company';
+import { homeOperations, operationsGallery } from '@/content/operations-gallery';
 
 import { CompanyMark, CorporateFooter, SalesContact } from './company-details';
+import { OperationsGallery } from './operations-gallery';
 
 const serviceIcons = [Truck, Box, ClipboardList, Forklift, Warehouse, Route];
 const languageNames = { en: 'EN', vi: 'VI', zh: '中文' };
@@ -121,6 +123,16 @@ export function CorporateHome({ locale }: { locale: Locale }) {
             <CorridorDiagram locale={locale} />
             <p className="route-regions">{company[locale].routes}</p>
           </div>
+        </div>
+      </section>
+
+      <section className="operations-section" aria-labelledby="home-operations">
+        <div className="site-width section-space">
+          <div className="operations-heading section-heading">
+            <h2 id="home-operations">{operationsGallery[locale].title}</h2>
+            <a className="text-action" href={corporatePath(locale, 'profile')}>{company[locale].profile}<ArrowUpRight size={17} aria-hidden="true" /></a>
+          </div>
+          <OperationsGallery locale={locale} items={homeOperations} />
         </div>
       </section>
 
