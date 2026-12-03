@@ -31,11 +31,13 @@ npm run dev
 Mở `http://localhost:3000/` để xem website KLD và
 `http://localhost:3000/tools/3d-packing/` để mở công cụ xếp hàng.
 
-Nhánh `feat/corporate-preview` gồm trang chủ và tuyến mẫu Trung Quốc–Việt Nam
-bằng tiếng Anh, tiếng Việt và tiếng Trung giản thể. Nội dung nằm trong
-`content/corporate.ts`. Thông tin tuyến, logo chính thức và kênh Sales cần được
-KLD xác nhận trước khi phát hành. Đường dẫn công cụ giữ cùng tên miền và khóa
-lưu trên trình duyệt để tiếp tục mở được các phiên xếp hàng cũ.
+Website gồm trang chủ, trang tuyến Trung Quốc–Việt Nam và hồ sơ năng lực ở
+`/company-profile/`, với giao diện tiếng Anh, tiếng Việt và tiếng Trung giản thể.
+Thông tin doanh nghiệp và kênh Sales nằm trong `content/company.ts`.
+Ảnh trình chiếu lấy từ hồ sơ KLD Việt Nam ngày 19/09/2026. Bản web dùng
+liên hệ mới ở trang cuối và chỉ hiển thị nội dung chữ ở hai slide giám sát.
+Đường dẫn công cụ giữ cùng tên miền và khóa lưu trên trình duyệt để tiếp tục
+mở được các phiên xếp hàng cũ.
 
 Ảnh xe minh họa trong `public/images/kld-road-corridor*.webp` được tạo bằng ImageGen
 và lưu thành hai kích thước cho desktop và mobile. Chủ đề là xe chở container

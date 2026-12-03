@@ -1,18 +1,24 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import { ArrowDownRight, ArrowUpRight, Box, Check, ClipboardList, Globe2, MapPin, Route, Truck } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, Box, Check, ClipboardList, Forklift, Globe2, MapPin, Route, Truck, Warehouse } from 'lucide-react';
 
 import { corporate, corporatePath, languageTag, locales, packingPath } from '@/content/corporate';
 import type { CorporatePage, Locale } from '@/content/corporate';
+import { company, salesLinks } from '@/content/company';
 
-const serviceIcons = [Truck, Box, ClipboardList];
+import { CompanyMark, CorporateFooter, SalesContact } from './company-details';
+
+const serviceIcons = [Truck, Box, ClipboardList, Forklift, Warehouse, Route];
 const languageNames = { en: 'EN', vi: 'VI', zh: '中文' };
 
 export function corporateMetadata(locale: Locale, page: CorporatePage): Metadata {
   const copy = corporate[locale];
+  const details = company[locale];
+  const title = { home: copy.heroLabel, corridor: copy.routeTitle, profile: details.profile };
+  const description = { home: copy.intro, corridor: copy.routeSummary, profile: details.profileIntro };
   return {
-    title: `${page === 'home' ? copy.heroLabel : copy.routeTitle} | KLD`,
-    description: page === 'home' ? copy.intro : copy.routeSummary,
+    title: `${title[page]} | KLD Vietnam`,
+    description: description[page],
     icons: '/icon.svg',
     robots: { index: false, follow: false },
   };
@@ -29,13 +35,11 @@ export function CorporateShell({ locale, page, children }: { locale: Locale; pag
     <a className="skip-link" href="#main-content">{copy.skip}</a>
     <header className="corporate-header">
       <div className="site-width header-content">
-        <a href={home} className="wordmark" aria-label={copy.name}>
-          <strong>KLD</strong><span>LOGISTICS</span>
-        </a>
+        <CompanyMark locale={locale} />
         <nav className="primary-nav" aria-label={copy.navigation}>
           <a href={`${home}#services`}>{copy.services}</a>
           <a href={`${home}#network`}>{copy.network}</a>
-          <a href={`${home}#about`}>{copy.about}</a>
+          <a href={corporatePath(locale, 'profile')} aria-current={page === 'profile' ? 'page' : undefined}>{company[locale].profile}</a>
           <a href={packingPath}>{copy.packing}<ArrowUpRight size={13} aria-hidden="true" /></a>
         </nav>
         <nav className="locale-switch" aria-label={copy.language}>
@@ -46,13 +50,7 @@ export function CorporateShell({ locale, page, children }: { locale: Locale; pag
       </div>
     </header>
     {children}
-    <footer className="corporate-footer">
-      <div className="site-width footer-content">
-        <a href={home} className="wordmark" aria-label={copy.name}><strong>KLD</strong><span>LOGISTICS</span></a>
-        <span>{copy.preview}</span>
-        <a href={packingPath}>{copy.packing}<ArrowUpRight size={15} aria-hidden="true" /></a>
-      </div>
-    </footer>
+    <CorporateFooter locale={locale} />
   </div>;
 }
 
@@ -121,6 +119,7 @@ export function CorporateHome({ locale }: { locale: Locale }) {
           <div className="network-panel">
             <p className="network-panel-label"><Route size={20} aria-hidden="true" />{copy.routeLabel}</p>
             <CorridorDiagram locale={locale} />
+            <p className="route-regions">{company[locale].routes}</p>
           </div>
         </div>
       </section>
@@ -130,6 +129,7 @@ export function CorporateHome({ locale }: { locale: Locale }) {
           <p className="section-kicker-corporate">{copy.about}</p>
           <h2>{copy.aboutTitle}</h2><p>{copy.aboutIntro}</p>
           <ol className="process-list">{copy.steps.map((step) => <li key={step}>{step}</li>)}</ol>
+          <a className="text-action" href={corporatePath(locale, 'profile')}>{company[locale].profile}<ArrowUpRight size={17} aria-hidden="true" /></a>
         </div>
         <article className="tool-card">
           <span className="service-icon"><Box size={28} strokeWidth={1.5} aria-hidden="true" /></span>
@@ -143,7 +143,7 @@ export function CorporateHome({ locale }: { locale: Locale }) {
           <div><p className="section-kicker-corporate">{copy.contact}</p><h2>{copy.contactTitle}</h2></div>
           <div>
             <ul className="shipment-list">{copy.contactItems.map((item) => <li key={item}><Check size={17} aria-hidden="true" />{item}</li>)}</ul>
-            <p className="contact-pending">{copy.contactPending}</p>
+            <SalesContact locale={locale} />
           </div>
         </div>
       </section>
@@ -165,6 +165,7 @@ export function CorporateCorridor({ locale }: { locale: Locale }) {
           <h1>{copy.routeTitle}</h1>
           <p className="hero-intro">{copy.routeSummary}</p>
           <a className="site-button button-primary" href="#shipment-checklist">{copy.discuss}<ArrowDownRight size={18} aria-hidden="true" /></a>
+          <a className="site-button button-outline corridor-contact" href={salesLinks.email}>{company[locale].emailLabel}<ArrowUpRight size={18} aria-hidden="true" /></a>
         </div>
       </section>
       <section className="site-width section-space route-detail-grid" id="shipment-checklist">
