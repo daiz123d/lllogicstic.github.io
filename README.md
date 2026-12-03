@@ -34,8 +34,9 @@ Mở `http://localhost:3000/` để xem website KLD và
 Website gồm trang chủ, trang tuyến Trung Quốc–Việt Nam và hồ sơ năng lực ở
 `/company-profile/`, với giao diện tiếng Anh, tiếng Việt và tiếng Trung giản thể.
 Thông tin doanh nghiệp và kênh Sales nằm trong `content/company.ts`.
-Ảnh hoạt động lấy từ hồ sơ KLD Việt Nam ngày 19/09/2026 và hiển thị trực tiếp
-trên trang chủ và hồ sơ năng lực. Chú thích nằm trong `content/operations-gallery.ts`.
+Hồ sơ năng lực hiển thị toàn bộ ảnh từ PowerPoint KLD Việt Nam ngày 19/09/2026.
+Logo dùng ở đầu và chân trang. Trang chủ có các ảnh tiêu biểu. Chú thích nằm
+trong `content/operations-gallery.ts`.
 Đường dẫn công cụ giữ cùng tên miền và khóa lưu trên trình duyệt để tiếp tục
 mở được các phiên xếp hàng cũ.
 

@@ -7,7 +7,7 @@ import type { Locale } from '@/content/corporate';
 export function CompanyMark({ locale }: { locale: Locale }) {
   return <a href={corporatePath(locale)} className="wordmark" aria-label={company[locale].legalName}>
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img src="/images/kld-profile-logo.webp" width={152} height={56} alt="" />
+    <img src="/images/kld-profile-logo.webp" width={154} height={60} alt="" />
   </a>;
 }
 

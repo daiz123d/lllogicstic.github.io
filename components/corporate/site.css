@@ -145,6 +145,9 @@ body { margin: 0; }
 .operation-card { overflow: hidden; display: flex; flex-direction: column; min-width: 0; margin: 0; border: 1px solid var(--line); border-radius: 9px; background: #fff; }
 .operation-card img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
 .operation-card-tractor img { object-position: 50% 65%; }
+.operation-image-link { display: block; cursor: zoom-in; background: var(--surface); }
+.operation-image-link:focus-visible { outline-offset: -4px; }
+.operations-grid-full .operation-card img { object-fit: contain; object-position: center; }
 .operation-card figcaption { padding: 20px 21px 24px; }
 .operation-card h3 { margin-bottom: 7px; font-size: 1.14rem; }
 .operation-card p { color: var(--muted); font-size: .92rem; }

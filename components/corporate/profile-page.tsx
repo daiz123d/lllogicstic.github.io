@@ -22,7 +22,7 @@ export function CompanyProfile({ locale }: { locale: Locale }) {
         <div className="section-heading">
           <h2 id="profile-operations">{operationsGallery[locale].title}</h2>
         </div>
-        <OperationsGallery locale={locale} items={profileOperations} />
+        <OperationsGallery locale={locale} items={profileOperations} fullImages />
       </section>
       <section className="contact-section" id="contact">
         <div className="site-width section-space contact-content section-heading">
