@@ -84,9 +84,9 @@ export function CorporateHome({ locale }: { locale: Locale }) {
         </div>
         <figure className="hero-photo">
           <picture>
-            <source media="(max-width: 700px)" srcSet="/images/kld-road-corridor-small.webp" />
+            <source media="(max-width: 860px)" srcSet="/images/kld-road-corridor-branded-small.webp" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/kld-road-corridor.webp" alt={copy.photoAlt} width={1752} height={897} fetchPriority="high" />
+            <img src="/images/kld-road-corridor-branded.webp" alt={copy.photoAlt} width={1754} height={897} fetchPriority="high" />
           </picture>
           <figcaption>{copy.photo}</figcaption>
         </figure>

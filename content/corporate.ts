@@ -31,7 +31,7 @@ export const corporate = {
     explore: 'Explore the route',
     discuss: 'Prepare your shipment',
     photo: 'Illustrative image',
-    photoAlt: 'A container truck on a highway through a mountain valley',
+    photoAlt: 'A container truck with the KLD logo on the cab and trailer on a highway through a mountain valley',
     serviceTitle: 'Find the right option for your cargo',
     serviceIntro: 'Use these starting points to discuss the vehicle, load and border requirements for your shipment.',
     serviceCards: [
@@ -83,7 +83,7 @@ export const corporate = {
     explore: 'Khám phá tuyến',
     discuss: 'Chuẩn bị lô hàng',
     photo: 'Ảnh minh họa',
-    photoAlt: 'Xe chở container trên đường cao tốc qua thung lũng',
+    photoAlt: 'Xe container mang logo KLD ở đầu xe và bên hông, chạy qua đường cao tốc trong thung lũng',
     serviceTitle: 'Chọn phương án phù hợp với lô hàng',
     serviceIntro: 'Bắt đầu trao đổi về phương tiện, cách gom hàng và yêu cầu tại biên giới.',
     serviceCards: [
@@ -135,7 +135,7 @@ export const corporate = {
     explore: '了解运输线路',
     discuss: '准备货运资料',
     photo: '示意图片',
-    photoAlt: '一辆集装箱卡车行驶在山谷中的高速公路上',
+    photoAlt: '车头和集装箱侧面带有 KLD 标志的货车行驶在山谷高速公路上',
     serviceTitle: '为货物选择合适的运输方案',
     serviceIntro: '根据车辆、装载方式及口岸要求，准备与物流团队沟通。',
     serviceCards: [

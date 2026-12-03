@@ -189,6 +189,19 @@ body { margin: 0; }
   .operations-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+@media (max-width: 860px) {
+  .corporate-hero { display: flex; flex-direction: column; }
+  .hero-grid { min-height: 0; }
+  .hero-copy { width: 100%; padding: 39px 0 28px; }
+  .corporate-hero h1 { font-size: clamp(2.4rem, 7.5vw, 3.55rem); }
+  .hero-copy h1, .corporate-site:lang(vi) .hero-copy h1 { max-width: 17ch; text-wrap: balance; }
+  .corporate-hero .hero-intro { margin-top: 17px; }
+  .button-row { gap: 8px; margin-top: 22px; }
+  .hero-photo { position: relative; height: clamp(214px, 58vw, 380px); }
+  .hero-photo img { object-position: 68% 64%; }
+  .hero-photo::after { background: linear-gradient(180deg, #1027313d, transparent 35%); }
+}
+
 @media (max-width: 700px) {
   .site-width { width: calc(100% - 36px); }
   .header-content { gap: 4px 10px; min-height: 0; }
@@ -199,18 +212,9 @@ body { margin: 0; }
   .primary-nav { justify-content: space-between; flex-wrap: wrap; column-gap: 12px; }
   .primary-nav a { min-height: 44px; font-size: .78rem; }
   .service-grid, .network-grid, .about-grid, .contact-content, .route-detail-grid { grid-template-columns: 1fr; }
-  .corporate-hero { display: flex; flex-direction: column; }
-  .hero-grid { min-height: 0; }
-  .hero-copy { width: 100%; padding: 39px 0 28px; }
-  .corporate-site h1 { font-size: clamp(2.4rem, 9.5vw, 4.2rem); }
-  .hero-copy h1 { max-width: 17ch; }
-  .corporate-site:lang(vi) .hero-copy h1 { max-width: 17ch; }
+  .corporate-site .corridor-hero h1 { font-size: clamp(2.4rem, 9.5vw, 4.2rem); }
   .corporate-site .hero-intro { margin-top: 17px; }
-  .button-row { gap: 8px; margin-top: 22px; }
   .corporate-site .site-button { min-height: 44px; padding-inline: 12px; font-size: .82rem; }
-  .hero-photo { position: relative; height: clamp(214px, 58vw, 380px); }
-  .hero-photo img { object-position: 68% 64%; }
-  .hero-photo::after { background: linear-gradient(180deg, #1027313d, transparent 35%); }
   .footer-main { grid-template-columns: 1fr; gap: 24px; padding-block: 32px 25px; }
   .footer-links { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10px; }
   .footer-links h2 { grid-column: 1 / -1; margin-bottom: 5px; }

@@ -43,9 +43,10 @@ tiếng Anh, Việt và Trung nằm trong `content/profile-en.ts`,
 Đường dẫn công cụ giữ cùng tên miền và khóa lưu trên trình duyệt để tiếp tục
 mở được các phiên xếp hàng cũ.
 
-Ảnh xe minh họa trong `public/images/kld-road-corridor*.webp` được tạo bằng ImageGen
-và lưu thành hai kích thước cho desktop và mobile. Chủ đề là xe chở container
-không mang thương hiệu chạy qua thung lũng núi đá vôi lúc bình minh.
+Ảnh minh họa trang chủ trong `public/images/kld-road-corridor-branded*.webp`
+được chỉnh bằng ImageGen và lưu thành hai kích thước cho desktop và mobile.
+Ảnh lấy logo KLD đỏ có vạch màu từ hồ sơ công ty làm mẫu, đặt trên đầu cabin
+và hông container trong khung cảnh thung lũng lúc bình minh.
 
 ```bash
 npm run test
